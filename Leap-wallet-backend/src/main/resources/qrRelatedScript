@@ -1,0 +1,8 @@
+var template = '<img id="qrcode" src="{{response.qrCode}}" alt="QR Code" />';
+function constructVisualizerPayload() {
+    var buffer = pm.response.stream;
+    var base64String = btoa(String.fromCharCode.apply(null, new Uint8Array(buffer)));
+    var url = "data:image/png;base64," + base64String;
+    return { response: { qrCode: url } };
+}
+pm.visualizer.set(template, constructVisualizerPayload());
