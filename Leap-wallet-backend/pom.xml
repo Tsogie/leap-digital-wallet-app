@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>dev.otgon</groupId>
-	<artifactId>Leaf-wallet-backend</artifactId>
+	<artifactId>Leap-wallet-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>Leaf-wallet-backend</name>
 	<description>Demo project for Spring Boot Leaf Digital Wallet Backend</description>

@@ -17,7 +17,7 @@ public class TerminalSimulator {
     public static void main(String[] args) {
         try {
             
-            File qrFile = new File("C:\\Users\\otgon\\OneDrive\\Documents\\NetBeansProjects\\Terminal-Simulator\\src\\main\\resources\\code2.png"); // update this path
+            File qrFile = new File("C:\\Users\\otgon\\OneDrive\\Desktop\\leap-digital-wallet-app\\Leap-wallet-reader-ui\\Terminal-Simulator\\src\\main\\resources\\code3.png");
             BufferedImage bufferedImage = ImageIO.read(qrFile);
 
             //Decode 
@@ -29,7 +29,7 @@ public class TerminalSimulator {
             System.out.println("Decoded JWT from QR: " + jwtToken);
 
             //amount to deduct
-            double fareAmount = 2.50; 
+            double fareAmount = 2.99;
 
             //request
             HttpClient client = HttpClient.newHttpClient();

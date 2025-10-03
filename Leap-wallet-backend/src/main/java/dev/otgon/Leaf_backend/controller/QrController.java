@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Base64;
 
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/api/qrcode")
 @AllArgsConstructor
@@ -32,23 +33,23 @@ public class QrController {
     }
 
     @PostMapping("/redeem")
-    public ResponseEntity<String> redeemQR(@RequestBody RedeemRequestDto redeemRequestDto) throws Exception {
+    public ResponseEntity<String> redeemQR(@RequestBody RedeemRequestDto redeemRequestDto) {
         String response = qrService.redeemByQr(redeemRequestDto);
         return ResponseEntity.ok(response);
     }
 
-    /**
-     * var template = `
-     * <img id="qrcode" src="{{response.qrCode}}" alt="QR Code" />
-     * `;
-     * function constructVisualizerPayload() {
-     *     var buffer = pm.response.stream; // Get the response stream
-     *     var base64String = btoa(String.fromCharCode.apply(null, new Uint8Array(buffer))); // Convert to base64
-     *     var url = "data:image/png;base64," + base64String; // Create a base64 URL
-     *     return { response: { qrCode: url } }; // Return the URL
-     * }
-     * pm.visualizer.set(template, constructVisualizerPayload());
-     * *
-     * */
+    /*
+      var template = `
+      <img id="qrcode" src="{{response.qrCode}}" alt="QR Code" />
+      `;
+      function constructVisualizerPayload() {
+          var buffer = pm.response.stream; // Get the response stream
+          var base64String = btoa(String.fromCharCode.apply(null, new Uint8Array(buffer))); // Convert to base64
+          var url = "data:image/png;base64," + base64String; // Create a base64 URL
+          return { response: { qrCode: url } }; // Return the URL
+      }
+      pm.visualizer.set(template, constructVisualizerPayload());
+      *
+      */
 
 }
